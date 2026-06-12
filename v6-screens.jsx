@@ -115,8 +115,9 @@ function DashboardScreen({role, go}){
 // =====================================================================
 //  TẠO NỘI DUNG (authoring hub: AI tools + manual + game templates + draft review)
 // =====================================================================
-function CreateHub({role}){
-  const [ai, setAi] = s6('gen_quiz');
+function CreateHub({role, pick}){
+  const pickAi = { reading:'gen_text', voice:'gen_audio', video:'gen_text', exercise:'gen_quiz' };
+  const [ai, setAi] = s6(pickAi[pick] || 'gen_quiz');
   const [games, setGames] = s6(new Set(['game_chon','game_noi']));
   const [draft, setDraft] = s6(false);
   const toggleGame = id => setGames(g=>{const n=new Set(g); n.has(id)?n.delete(id):n.add(id); return n;});

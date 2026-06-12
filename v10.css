@@ -1,0 +1,57 @@
+/* ============================================================
+   V10 — nested sidebar nav (Ứng dụng → children)  · extends v6.css
+   ============================================================ */
+.v10-caret{margin-left:auto;color:var(--muted-2);display:grid;place-items:center;width:22px;height:22px;border-radius:6px;transition:transform .16s,background .12s;flex:none}
+.v10-caret:hover{background:rgba(0,0,0,.05);color:var(--ink)}
+.v6-nav-item.on .v10-caret{color:var(--blue-700)}
+
+.v10-children{display:flex;flex-direction:column;gap:3px;margin:3px 0 6px;padding-left:14px;position:relative}
+.v10-children::before{content:"";position:absolute;left:19px;top:2px;bottom:6px;width:1.5px;background:var(--line)}
+.v6-nav-item.v10-child{padding:8px 12px;font-size:13.5px;font-weight:600}
+.v6-nav-item.v10-child .nv-ic{width:28px;height:28px;border-radius:8px}
+.v6-nav-item.v10-child.on::before{left:-14px}
+
+/* drill-down breadcrumb + rows */
+.v10-crumb{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin-bottom:16px}
+.v10-crumb button{display:inline-flex;align-items:center;gap:6px;border:none;background:transparent;font-family:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;padding:6px 10px;border-radius:8px;transition:.12s}
+.v10-crumb button:hover{background:#eef1f5;color:var(--ink)}
+.v10-crumb button.on{color:var(--ink);font-weight:700;background:#eef3fb}
+.v10-crumb button svg{color:var(--blue-600)}
+.v10-crumb .cr-sep{color:var(--muted-2);flex:none}
+.v6-row.v10-drill{cursor:pointer}
+.v6-row.v10-drill:hover{background:#f4f8ff}
+.v6-row.v10-drill:hover .rw-name{color:var(--blue-700)}
+
+/* ===== two-column login hero ===== */
+.v10-auth{flex:1;display:grid;grid-template-columns:1.08fr .92fr;min-height:100vh}
+.v10-intro{position:relative;overflow:hidden;color:#fff;padding:56px 56px;display:flex;flex-direction:column;justify-content:center;gap:22px;
+  background:linear-gradient(155deg,#0b3a53 0%,#0e4a69 55%,#10405b 100%)}
+.v10-intro::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(620px 360px at 12% -8%, rgba(224,164,59,.18), transparent 60%),
+  radial-gradient(540px 420px at 108% 112%, rgba(43,125,233,.28), transparent 58%)}
+.v10-intro > *{position:relative;z-index:1}
+.vi-top{display:flex;align-items:center;gap:15px}
+.vi-badge{width:54px;height:54px;border-radius:15px;background:#fff;color:#0b3a53;display:grid;place-items:center;flex:none;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.vi-title{font-size:36px;font-weight:800;margin:0;letter-spacing:-.6px}
+.vi-title span{color:var(--gold)}
+.vi-tag{font-size:16px;line-height:1.65;color:rgba(255,255,255,.82);max-width:480px;margin:0}
+.vi-features{display:flex;flex-direction:column;gap:13px;margin-top:4px}
+.vi-feat{display:flex;align-items:center;gap:14px}
+.vi-feat .vf-ic{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:#fff;flex:none}
+.vi-feat .vf-t{display:block;font-weight:700;font-size:15px;line-height:1.25}
+.vi-feat .vf-s{display:block;font-size:13px;color:rgba(255,255,255,.62);margin-top:2px}
+.vi-stats{display:flex;gap:30px;margin-top:12px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.vi-stat .vs-num{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.vi-stat .vs-lbl{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:2px}
+.v10-authpanel{position:relative;display:flex;align-items:center;justify-content:center;padding:40px 30px;background:var(--bg);overflow:hidden}
+.v10-authpanel::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(700px 420px at 60% -10%, #e8f0fe 0%, rgba(232,240,254,0) 60%)}
+.v10-authpanel .card{position:relative;z-index:1;width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 24px 60px rgba(16,30,60,.14);padding:36px 36px 32px}
+@media(max-width:880px){
+  .v10-auth{grid-template-columns:1fr;min-height:auto}
+  .v10-intro{padding:40px 30px 36px;gap:18px}
+  .vi-title{font-size:30px}
+  .vi-features{display:none}
+}
+
